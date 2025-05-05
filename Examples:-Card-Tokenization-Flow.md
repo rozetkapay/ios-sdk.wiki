@@ -83,4 +83,4 @@ struct TokenizationView: View {
     }
 }
 ```
->  Replace "rozetka_pay_widget_key" with your actual widgetKey provided by RozetkaPay.
+> 🗒️ Replace "rozetka_pay_widget_key" with your actual widgetKey provided by RozetkaPay.
