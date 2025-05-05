@@ -86,7 +86,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 ```
 
 You can find more information about SDK configuration in the configuration section.
-[Configuration](https://github.com/rozetkapay/android-sdk/wiki/Configuration)
+⚙️ [Configuration](https://github.com/rozetkapay/ios-sdk/wiki/Configuration)
 
 ## Parameters
 
