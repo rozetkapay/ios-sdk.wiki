@@ -22,12 +22,12 @@ Welcome to the **RozetkaPay iOS SDK** documentation!
 
 # Examples & Demos
 
-🔎 [Examples](https://github.com/rozetkapay/android-sdk/wiki/Examples)
+🔎 [Examples](https://github.com/rozetkapay/ios-sdk/wiki/Examples)
 
 
 
 # Flows
 
-💳 [Tokenization Flow](https://github.com/rozetkapay/android-sdk/wiki/Tokenization-Flow)
+💳 [Tokenization Flow](https://github.com/rozetkapay/ios-sdk/wiki/Tokenization-Flow)
 
-💸 [Payment Flow](https://github.com/rozetkapay/android-sdk/wiki/Payments-Flow)
+💸 [Payment Flow](https://github.com/rozetkapay/ios-sdk/wiki/Payments-Flow)
