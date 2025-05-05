@@ -4,7 +4,7 @@ In the RozetkaPay SDK, all UI configuration parameters can be changed with each 
 
 ## Initialization parameters
 
-### For SwiftUI applications:
+### For SwiftUI applications
 
 ```swift
 import SwiftUI
@@ -29,7 +29,7 @@ struct My_UIApp: App {
     }
 }
 ```
-### For UIKit applications:
+### For UIKit applications
 
 ```swift
 import UIKit
