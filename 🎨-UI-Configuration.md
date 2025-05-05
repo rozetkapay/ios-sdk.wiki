@@ -63,3 +63,62 @@ You can adjust the sizes and shapes of various UI components to fit your design 
 | `componentCornerRadius` | Corner radius for general UI components |
 | `buttonCornerRadius` | Corner radius for buttons |
 | `borderWidth` | Width of borders around components |
+
+# Applying configuration
+To ensure that your theme settings are applied, you must pass the themeConfigurator each time you start an SDK operation, such as tokenization or payment. 
+
+### Here’s how you can do it:
+
+```swift
+import SwiftUI
+import RozetkaPaySDK
+
+let myThemeConfigurator = RozetkaPayThemeConfigurator(
+    lightColorScheme: RozetkaPayDomainThemeDefaults.lightColors(
+      // Customize light colors here
+     ),
+     darkColorScheme: RozetkaPayDomainThemeDefaults.darkColors(
+      // Customize dark colors here
+     ),
+     sizes: RozetkaPayDomainThemeDefaults.sizes(
+        // Customize sizes here
+     )
+  )
+            
+struct MyScreen: View {
+    @State private var showTokenizationSheet = false
+
+    var body: some View {
+        Button(action: {
+            showTokenizationSheet = true
+        }) {
+            Text("Start tokenization")
+        }
+        .sheet(isPresented: $showTokenizationSheet) {
+        
+         RozetkaPaySDK.TokenizationView(
+                parameters: TokenizationParameters(
+                    client: ClientWidgetParameters(widgetKey: "WIDGET_KEY"),
+                    themeConfigurator: myThemeConfigurator
+                ),
+                onResultCallback: { result in
+                    showTokenizationSheet.toggle()
+                }
+            )
+        }
+    }
+}
+```
+Example of theme configuration used for the tokenization process 
+
+# Texts and Icons
+
+All text and icons used in the SDK UI are customizable in your iOS application. The RozetkaPay SDK allows you to modify the default texts and icons to better match the style and localization requirements of your app.
+
+- **Text Resources:** All SDK string resources are stored in localized `.strings` files and can be overridden in your application. The SDK supports two languages by default: English (as the default language) and Ukrainian. If you need to support additional languages, you can add the necessary localization files in your client application.
+    - **Customizing Texts:** To customize the text strings, you can add a new strings file for your desired language (e.g., `Localizable.strings`) and include the keys provided by the SDK with your custom text. The SDK uses specific keys prefixed with `rozetka_pay_`, which you can override.
+- **Icon Resources:** Icons used in the SDK are stored in the asset catalog and can be customized if needed. You can replace the default icons with your own by adding images to your asset catalog with the same names as those used by the SDK.
+    - **Customizing Icons:** To customize an icon, include an image in your app's asset catalog with the same name as the SDK's icon asset. Ensure that your custom icons are designed to align with the overall look and feel of the SDK and your app.
+
+> 🗒️ Note: Customizing texts and icons might affect the consistency and usability of the SDK’s user interface. We recommend using the default resources to ensure a seamless integration with the SDK. If you choose to customize, ensure that your changes maintain clarity and usability for the user.
+>
