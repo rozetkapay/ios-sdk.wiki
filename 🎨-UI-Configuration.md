@@ -122,3 +122,28 @@ All text and icons used in the SDK UI are customizable in your iOS application. 
 
 > 🗒️ Note: Customizing texts and icons might affect the consistency and usability of the SDK’s user interface. We recommend using the default resources to ensure a seamless integration with the SDK. If you choose to customize, ensure that your changes maintain clarity and usability for the user.
 >
+
+## Example of Customizing Text Resources
+
+To override a text string used by the SDK, follow these steps:
+
+1. **Identify the Text Key:** Determine the key of the text string you wish to override. All SDK text keys start with the prefix `rozetka_pay_`.
+2. **Add a Localization File:** In your Xcode project, add a new `Localizable.strings` file if you haven't already.
+3. **Provide Custom Text:** Add the key and your custom text to the `Localizable.strings` file. For example:
+    
+    ```swift
+    
+    "rozetka_pay_payment_button_title" = "Pay Now";
+    ```
+    
+4. **Repeat for Other Languages:** If you support multiple languages, provide translations in the respective localization files.
+
+## Example of Customizing Icon Resources
+
+To override an icon used by the SDK:
+
+1. **Identify the Icon Name:** Find out the name of the icon asset you wish to replace.
+2. **Add Image to Asset Catalog:** In your Xcode project's asset catalog, add a new image set with the same name as the SDK's icon.
+3. **Include Your Custom Icon:** Add your custom icon images to the image set, ensuring you provide all necessary sizes (e.g., @1x, @2x, @3x).
+
+**Important:** Be cautious when replacing icons, as it may impact the user experience if the new icons are not consistent with standard design practices.
