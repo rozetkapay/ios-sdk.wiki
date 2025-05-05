@@ -96,3 +96,5 @@ You can find more information about SDK configuration in the configuration secti
     - `.development`: Use this mode for development and testing only. This mode is not suitable for production apps and should not be included in any released application.
 - `enableLogging: Bool`: Optional parameter, defaults to `false`. Enable or disable logging. Logging can be helpful for debugging during development but should be disabled in production environments to ensure security and performance.
 - `validationRules: RozetkaPaySdkValidationRules`: Optional parameter for custom validation rules for card details. The default is `RozetkaPaySdkValidationRules()`.
+
+🔙 [Home page](https://github.com/rozetkapay/ios-sdk/wiki/Home)
