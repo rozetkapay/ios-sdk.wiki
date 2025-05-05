@@ -91,3 +91,5 @@ Rule to validate the card expiration date.
 - **Custom Validation Rules:**
     
     You can create your own validation rules by implementing the `CardExpirationDateValidationRule` interface to suit your specific requirements.
+
+💸 [Home page](https://github.com/rozetkapay/ios-sdk/wiki/Home)
