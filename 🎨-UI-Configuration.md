@@ -147,3 +147,5 @@ To override an icon used by the SDK:
 3. **Include Your Custom Icon:** Add your custom icon images to the image set, ensuring you provide all necessary sizes (e.g., @1x, @2x, @3x).
 
 **Important:** Be cautious when replacing icons, as it may impact the user experience if the new icons are not consistent with standard design practices.
+
+🔙 [Home page](https://github.com/rozetkapay/ios-sdk/wiki/Home)
