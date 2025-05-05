@@ -14,20 +14,20 @@ Welcome to the **RozetkaPay iOS SDK** documentation!
 
 🏗️ [Installation](https://github.com/rozetkapay/ios-sdk/wiki/Installation)
 
-[Configuration](https://github.com/rozetkapay/ios-sdk/wiki/Configuration)
+⚙️ [Configuration](https://github.com/rozetkapay/ios-sdk/wiki/Configuration)
 
-[UI Configuration](https://github.com/rozetkapay/ios-sdk/wiki/UI-Configuration)
+🎨 [UI Configuration](https://github.com/rozetkapay/ios-sdk/wiki/UI-Configuration)
 
 
 
 # Examples & Demos
 
-[Examples](https://github.com/rozetkapay/android-sdk/wiki/Examples)
+🔎 [Examples](https://github.com/rozetkapay/android-sdk/wiki/Examples)
 
 
 
 # Flows
 
-[Tokenization Flow](https://github.com/rozetkapay/android-sdk/wiki/Tokenization-Flow)
+💳 [Tokenization Flow](https://github.com/rozetkapay/android-sdk/wiki/Tokenization-Flow)
 
-[Payment Flow](https://github.com/rozetkapay/android-sdk/wiki/Payments-Flow)
+💸 [Payment Flow](https://github.com/rozetkapay/android-sdk/wiki/Payments-Flow)
