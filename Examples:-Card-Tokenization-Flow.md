@@ -183,3 +183,18 @@ class TokenizationViewController: UIViewController {
     }
 }
 ```
+> 🗒️ Replace "rozetka_pay_widget_key" with your actual widgetKey provided by RozetkaPay.
+
+Presenting the View Controller
+To use the TokenizationViewController, you can present it from your app's flow, such as from a button tap in another view controller:
+
+```swift
+let tokenizationVC = TokenizationViewController()
+present(tokenizationVC, animated: true, completion: nil)
+```
+
+Or, if using a navigation controller:
+
+```swift
+navigationController?.pushViewController(tokenizationVC, animated: true)
+```
