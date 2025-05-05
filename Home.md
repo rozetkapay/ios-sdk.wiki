@@ -12,7 +12,7 @@ Welcome to the **RozetkaPay iOS SDK** documentation!
 
 # Installation & Configuration
 
-[Installation](https://github.com/rozetkapay/ios-sdk/wiki/Installation)
+[🏗️Installation](https://github.com/rozetkapay/ios-sdk/wiki/Installation)
 
 [Configuration](https://github.com/rozetkapay/ios-sdk/wiki/Configuration)
 
