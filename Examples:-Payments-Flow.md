@@ -1,4 +1,4 @@
-RozetkaPay SDK simplifies the process of integrating payment flows into your application. The primary class used to manage payments is `PaymentSheet`. To initiate a payment, you must provide authentication information and specific payment parameters.
+RozetkaPay SDK simplifies the process of integrating payment flows into your application. The primary struct used to manage payments is `PayView`. To initiate a payment, you must provide authentication information and specific payment parameters.
 
 > UI representation of payment flow can be found here
 > [Payment flow](https://github.com/rozetkapay/ios-sdk/wiki/Payments-Flow)
@@ -6,10 +6,10 @@ RozetkaPay SDK simplifies the process of integrating payment flows into your app
 
 ### Client Authentication
 
-To authenticate the client, you need to pass an instance of the `ClientAuthParameters` class. This class contains the authentication token, which is a Base64-encoded string composed of the login and password, separated by a colon (`:`). For more detailed information on authorization, refer to the [Link](https://cdn.rozetkapay.com/public-docs/index.html#section/Authorization)
+To authenticate the client, you need to pass an instance of the `ClientAuthParameters` struct. This struct contains the widgetKey and authentication token, which is a Base64-encoded string composed of the login and password, separated by a colon (`:`). For more detailed information on authorization, refer to the [Link](https://cdn.rozetkapay.com/public-docs/index.html#section/Authorization)
 
 > **Important**  
-> The login and password required for generating the authentication token should be provided by our support team.
+> The widgetKey, login and password required for generating the authentication token should be provided by our support team.
 
 ### Payment Parameters
 
