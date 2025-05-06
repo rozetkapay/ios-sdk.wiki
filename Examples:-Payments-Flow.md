@@ -199,3 +199,134 @@ struct CartView: View {
 }
 
 ```
+
+
+## UIKit Integration
+
+To integrate the payment flow in a UIKit application, you can use the PayView provided by RozetkaPaySDK to handle the entire payment process.
+
+The following example demonstrates how to present the payment view modally from a view controller, configure it with parameters like amount, order ID, and theme, and handle different payment outcomes such as success, failure, cancellation, or pending status.
+
+
+```swift
+import UIKit
+import RozetkaPaySDK
+
+class CartViewController: UIViewController {
+
+    private var showCheckoutSheet = false
+
+    // Client authentication parameters
+    let myClientParameters = ClientAuthParameters(
+        token: Credentials.DEV_AUTH_TOKEN,  // Set the token for authentication
+        widgetKey: Credentials.WIDGET_KEY  // Set the widget key for authentication
+    )
+
+    // Customize theme if needed
+    let myThemeConfigurator = RozetkaPayThemeConfigurator(
+        lightColorScheme: RozetkaPayDomainThemeDefaults.lightColors(
+            // Customize light colors here
+            // Example: lightBackgroundColor = .white, lightTextColor = .black
+        ),
+        darkColorScheme: RozetkaPayDomainThemeDefaults.darkColors(
+            // Customize dark colors here
+            // Example: darkBackgroundColor = .black, darkTextColor = .white
+        ),
+        sizes: RozetkaPayDomainThemeDefaults.sizes(
+            // Customize sizes here
+            // Example: buttonHeight = 50, fontSize = 16
+        )
+    )
+
+    // Apple Pay configuration for testing
+    let myTestApplePayConfig = ApplePayConfig.Test(
+        merchantIdentifier: Credentials.APPLE_PAY_MERCHANT_ID,  // Set the Apple Pay merchant identifier
+        merchantName: Credentials.APPLE_PAY_MERCHANT_NAME  // Set the Apple Pay merchant name
+    )
+
+    // Payment amount parameters
+    let myAmountParameters = PaymentParameters.AmountParameters(
+        amount: totalAmount,  // Total payment amount
+        tax: totalTax,        // Tax amount
+        total: totalPrice,    // Total amount (including tax)
+        currencyCode: currencyCode  // Currency code, e.g., "USD" or "EUR"
+    )
+
+    // Payment view parameters for customizing the UI fields
+    let myViewParameters = PaymentViewParameters(
+        cardNameField: .none,           // Card name field, not shown
+        emailField: .none,              // Email field, not shown
+        cardholderNameField: .none      // Cardholder name field, not shown
+    )
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // Setup checkout button
+        let checkoutButton = UIButton(type: .system)
+        checkoutButton.setTitle("Checkout", for: .normal)
+        checkoutButton.addTarget(self, action: #selector(checkoutButtonTapped), for: .touchUpInside)
+        checkoutButton.frame = CGRect(x: 50, y: 100, width: 200, height: 50)
+        view.addSubview(checkoutButton)
+    }
+
+    @objc func checkoutButtonTapped() {
+        showCheckoutSheet = true
+        if showCheckoutSheet {
+            presentCheckoutSheet()
+        }
+    }
+
+    // Function to present the checkout sheet
+    func presentCheckoutSheet() {
+        let payView = RozetkaPaySDK.PayView(
+            parameters: PaymentParameters(
+                client: myClientParameters,                // Set the client authentication parameters
+                viewParameters: myViewParameters,          // Set the view parameters
+                themeConfigurator: myThemeConfigurator,    // Set the theme configuration
+                amountParameters: myAmountParameters,      // Set the payment amount parameters
+                orderId: orderId,                          // Set the order ID for the payment
+                callbackUrl: Config.exampleCallbackUrl,    // Set the callback URL for payment result
+                isAllowTokenization: true,                 // Allow tokenization
+                applePayConfig: myTestApplePayConfig      // Set the Apple Pay configuration
+            ),
+            onResultCallback: { result in
+                self.handleResult(result)      // Handle payment result
+                self.showCheckoutSheet = false // Dismiss checkout sheet
+            }
+        )
+
+        // Present the PayView as a modal
+        let navigationController = UINavigationController(rootViewController: payView)
+        present(navigationController, animated: true, completion: nil)
+    }
+
+    // Function to handle the result of the payment
+    func handleResult(_ result: PaymentResult) {
+        switch result {
+        case let .pending(orderId, paymentId, message, error):
+            print("ℹ️ Payment \(paymentId ?? "Without paymentId") is pending. Order ID: \(orderId)")
+            print("Message: \(message ?? "No message"). Error: \(error?.localizedDescription ?? "No error description")")
+            
+        case let .complete(orderId, paymentId):
+            print("✅ Payment \(paymentId) was successful. Order ID: \(orderId)")
+
+        case let .failed(error):
+            if error.code == .transactionAlreadyPaid {
+                print("⚠️ Payment \(error.paymentId ?? "Without paymentId") already paid. Order ID: \(error.orderId ?? "")")
+                return
+            }
+
+            if let message = error.message, !message.isEmpty {
+                print("❌ Payment \(error.paymentId ?? "") failed with message: \(message)")
+                print("Error description: \(error.localizedDescription). Please try again.")
+            } else {
+                print("❌ An unknown error occurred with payment \(error.paymentId ?? ""). Please try again.")
+            }
+
+        case .cancelled:
+            print("🛑 Payment was cancelled manually by the user.")
+        }
+    }
+}
+```
