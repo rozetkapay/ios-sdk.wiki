@@ -24,13 +24,25 @@ To enable Apple Pay, you need to pass an instance of `ApplePayConfig` to the `Pa
 
 ---
 
-## ✅ Usage Example (Swift)
+## ✅ Usage Example
 
 ```swift
 let applePayConfig = ApplePayConfig.Production(
     merchantIdentifier: "your.merchant.identifier", // e.g. merchant.com.yourapp
-    merchantName: "Your Merchant Name"
+    merchantName: "Your Merchant Name",
+    supportedNetworks: [.visa, .masterCard],        // Optional: customize supported networks
+    merchantCapabilities: .capability3DS,           // Optional: customize merchant capabilities
+    currencyCode: "UAH",                            // Optional: default is "UAH"
+    countryCode: "UA"                               // Optional: default is "UA"
 )
+
+// Client authentication parameters
+let myClientParameters = ClientAuthParameters(
+    token: Credentials.DEV_AUTH_TOKEN,  // Set the token for authentication
+    widgetKey: Credentials.WIDGET_KEY  // Set the widget key for authentication
+)
+
+
 
 let paymentParams = PaymentParameters(
     amountParameters: PaymentParameters.AmountParameters(
@@ -41,6 +53,6 @@ let paymentParams = PaymentParameters(
     ),
     orderId: "unique_order_id",
     applePayConfig: applePayConfig,
-    client: ClientAuthParameters(token: "your_auth_token"),
+    client: myClientParameters,
     callbackUrl: "https://yourapp.com/callback"
 )
