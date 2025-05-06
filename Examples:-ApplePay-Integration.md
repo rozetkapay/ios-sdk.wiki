@@ -1,6 +1,3 @@
-# Re-run after kernel reset: save the Apple Pay integration documentation as a markdown file again
-
-apple_pay_doc = """\
 # Apple Pay Integration
 
 RozetkaPay SDK offers seamless integration with **Apple Pay**, allowing users to complete payments using their saved cards directly through Apple Pay. This integration follows Apple’s official setup requirements, and the SDK includes all necessary configurations to simplify the process.
