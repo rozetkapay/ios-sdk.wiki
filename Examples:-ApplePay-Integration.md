@@ -1,1 +1,49 @@
-in process...
+# Re-run after kernel reset: save the Apple Pay integration documentation as a markdown file again
+
+apple_pay_doc = """\
+# Apple Pay Integration
+
+RozetkaPay SDK offers seamless integration with **Apple Pay**, allowing users to complete payments using their saved cards directly through Apple Pay. This integration follows Apple’s official setup requirements, and the SDK includes all necessary configurations to simplify the process.
+
+## Enabling Apple Pay in Payment Flow
+
+To enable Apple Pay, you need to pass an instance of `ApplePayConfig` to the `PaymentParameters` object when initiating the payment. The `ApplePayConfig` supports both test and production environments, depending on your use case.
+
+---
+
+## 🔧 Key Components
+
+### `ApplePayConfig.Test` — *Test configuration*:
+
+- Should only be used in development and testing builds.
+- `merchantIdentifier`: Your Apple Pay **test merchant identifier** (usually starts with `"merchant."`).
+- `merchantName`: The name that appears in the Apple Pay sheet for the test environment.
+
+### `ApplePayConfig.Production` — *Production configuration*:
+
+- Used **only** in production builds.
+- `merchantIdentifier`: Your Apple Pay **production merchant identifier** registered with Apple and approved by RozetkaPay.
+- `merchantName`: The name of your business, which will be displayed in the Apple Pay payment sheet.
+
+---
+
+## ✅ Usage Example (Swift)
+
+```swift
+let applePayConfig = ApplePayConfig.Production(
+    merchantIdentifier: "your.merchant.identifier", // e.g. merchant.com.yourapp
+    merchantName: "Your Merchant Name"
+)
+
+let paymentParams = PaymentParameters(
+    amountParameters: PaymentParameters.AmountParameters(
+        amount: 10000,  // 100.00 UAH
+        tax: 0,
+        total: 10000,
+        currencyCode: "UAH"
+    ),
+    orderId: "unique_order_id",
+    applePayConfig: applePayConfig,
+    client: ClientAuthParameters(token: "your_auth_token"),
+    callbackUrl: "https://yourapp.com/callback"
+)
