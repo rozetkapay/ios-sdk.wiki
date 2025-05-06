@@ -85,3 +85,117 @@ The `PaymentError` struct represents an error that occurred during the payment p
 | `type`             | `ErrorResponseType`    | The category/type of the error (e.g. validation, system). |
 | `errorId`          | `String?`              | A unique identifier for this error instance. |
 | `orderId`          | `String?`              | The ID of the related order (if available). |
+
+
+## SwiftUI Integration
+
+To integrate the payment flow in a SwiftUI application, you can use the PayView provided by RozetkaPaySDK to handle the entire payment process.
+
+The following example demonstrates how to present the payment view using a .sheet, configure it with parameters like amount, order ID, and theme, and handle different payment outcomes such as success, failure, cancellation, or pending status.
+
+```swift
+import SwiftUI
+import RozetkaPaySDK
+
+struct CartView: View {
+    @State private var showCheckoutSheet = false
+    
+    // Client authentication parameters
+    let myClientParameters = ClientAuthParameters(
+        token: Credentials.DEV_AUTH_TOKEN,  // Set the token for authentication
+        widgetKey: Credentials.WIDGET_KEY  // Set the widget key for authentication
+    )
+    
+    // Customize theme if needed
+    let myThemeConfigurator = RozetkaPayThemeConfigurator(
+        lightColorScheme: RozetkaPayDomainThemeDefaults.lightColors(
+            // Customize light colors here
+            // Example: lightBackgroundColor = .white, lightTextColor = .black
+        ),
+        darkColorScheme: RozetkaPayDomainThemeDefaults.darkColors(
+            // Customize dark colors here
+            // Example: darkBackgroundColor = .black, darkTextColor = .white
+        ),
+        sizes: RozetkaPayDomainThemeDefaults.sizes(
+            // Customize sizes here
+            // Example: buttonHeight = 50, fontSize = 16
+        )
+    )
+
+    // Apple Pay configuration for testing
+    let myTestApplePayConfig = ApplePayConfig.Test(
+        merchantIdentifier: Credentials.APPLE_PAY_MERCHANT_ID,  // Set the Apple Pay merchant identifier
+        merchantName: Credentials.APPLE_PAY_MERCHANT_NAME  // Set the Apple Pay merchant name
+    )
+    
+    // Payment amount parameters
+    let myAmountParameters = PaymentParameters.AmountParameters(
+        amount: totalAmount,  // Total payment amount
+        tax: totalTax,        // Tax amount
+        total: totalPrice,    // Total amount (including tax)
+        currencyCode: currencyCode  // Currency code, e.g., "USD" or "EUR"
+    )
+    
+    // Payment view parameters for customizing the UI fields
+    let myViewParameters = PaymentViewParameters(
+        cardNameField: .none,           // Card name field, not shown
+        emailField: .none,              // Email field, not shown
+        cardholderNameField: .none      // Cardholder name field, not shown
+    )
+    
+    var body: some View {
+        Button(action: {
+            showCheckoutSheet = true
+        }) {
+            Text("Checkout")
+        }
+        .sheet(isPresented: $showCheckoutSheet) {
+            RozetkaPaySDK.PayView(
+                parameters: PaymentParameters(
+                    client: myClientParameters,                // Set the client authentication parameters
+                    viewParameters: myViewParameters,          // Set the view parameters
+                    themeConfigurator: myThemeConfigurator,    // Set the theme configuration
+                    amountParameters: myAmountParameters,      // Set the payment amount parameters
+                    orderId: orderId,                          // Set the order ID for the payment
+                    callbackUrl: Config.exampleCallbackUrl,    // Set the callback URL for payment result
+                    isAllowTokenization: true,                 // Allow tokenization
+                    applePayConfig: myTestApplePayConfig      // Set the Apple Pay configuration
+                ),
+                onResultCallback: { result in
+                    handleResult(result)        // Handle payment result
+                    showCheckoutSheet.toggle()   // Dismiss checkout sheet
+                }
+            )
+        }
+    }
+
+    // Function to handle the result of the payment
+    func handleResult(_ result: PaymentResult) {
+        switch result {
+        case let .pending(orderId, paymentId, message, error):
+            print("ℹ️ Payment \(paymentId ?? "Without paymentId") is pending. Order ID: \(orderId)")
+            print("Message: \(message ?? "No message"). Error: \(error?.localizedDescription ?? "No error description")")
+            
+        case let .complete(orderId, paymentId):
+            print("✅ Payment \(paymentId) was successful. Order ID: \(orderId)")
+
+        case let .failed(error):
+            if error.code == .transactionAlreadyPaid {
+                print("⚠️ Payment \(error.paymentId ?? "Without paymentId") already paid. Order ID: \(error.orderId ?? "")")
+                return
+            }
+
+            if let message = error.message, !message.isEmpty {
+                print("❌ Payment \(error.paymentId ?? "") failed with message: \(message)")
+                print("Error description: \(error.localizedDescription). Please try again.")
+            } else {
+                print("❌ An unknown error occurred with payment \(error.paymentId ?? ""). Please try again.")
+            }
+
+        case .cancelled:
+            print("🛑 Payment was cancelled manually by the user.")
+        }
+    }
+}
+
+```
