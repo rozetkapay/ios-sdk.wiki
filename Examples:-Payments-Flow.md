@@ -85,18 +85,3 @@ The `PaymentError` struct represents an error that occurred during the payment p
 | `type`             | `ErrorResponseType`    | The category/type of the error (e.g. validation, system). |
 | `errorId`          | `String?`              | A unique identifier for this error instance. |
 | `orderId`          | `String?`              | The ID of the related order (if available). |
-
-### Example ###
-
-```swift
-{
-  "code": "card_declined",
-  "message": "The card was declined.",
-  "errorDescription": "The issuing bank declined the transaction.",
-  "param": "card[number]",
-  "paymentId": "pay_123456789",
-  "type": "validation_error",
-  "errorId": "err_abc123",
-  "orderId": "ord_987654321"
-}
-```
