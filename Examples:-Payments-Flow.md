@@ -20,7 +20,7 @@ When starting a payment, you need to provide the necessary payment details via t
 - **`amountParameters`:** Specifies the payment amount in the smallest currency units (e.g., cents for USD, coins for UAH) and the currency code (ISO-4217 format).
 - **`externalId `:** A unique identifier for the order in your system.
 - **`callbackUrl`:** (Optional) A URL to be called once the payment is complete.
-- **`allowTokenization`:** (Optional) Determines whether the card should be tokenized during the payment process. Defaults to `true`.
+- **`isAllowTokenization`:** (Optional) Whether card should be tokenized during the payment. If true, a token will be returned in the response. Defaults to `true`.
 - **`applePayConfig`:** (Optional) Configuration for Google Pay. If `null`, Google Pay will be disabled.
 
     > More about ApplePay configuration and how to use it is available here [ApplePay Integration](https://github.com/rozetkapay/ios-sdk/wiki/Examples:-ApplePay-Integration)
