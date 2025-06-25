@@ -233,7 +233,6 @@ import RozetkaPaySDK
 
 class CartViewController: UIViewController {
 
-    private var showCheckoutSheet = false
     private var isNeedToUseTokenizedCard = false
 
     // Client authentication parameters
@@ -305,8 +304,7 @@ class CartViewController: UIViewController {
             paymentParameters: PaymentParameters(
                 client: myClientParameters,                // Set the client authentication parameters
                 themeConfigurator: myThemeConfigurator,    // Set the theme configuration
-                paymentType:
-                    isNeedToUseTokenizedCard ?
+                paymentType: isNeedToUseTokenizedCard ?
                     .singleToken(
                         SingleTokenPayment(
                             token: mySavedCardToken // Set the token for saved tokenized card
@@ -324,9 +322,9 @@ class CartViewController: UIViewController {
                 callbackUrl: Config.exampleCallbackUrl,    // Set the callback URL for payment result
             )
             ,
-            onResultCallback: { result in
-                  self.handleResult(result)      // Handle payment result
-                self.showCheckoutSheet = false // Dismiss checkout sheet
+            onResultCallback: { [weak self] result in
+                  self?.handleResult(result)                      // Handle payment result
+                  self?.dismiss(animated: true, completion: nil) // Dismiss checkout sheet
             }
         )
        
