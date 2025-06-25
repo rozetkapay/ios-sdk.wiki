@@ -18,7 +18,7 @@ When starting a payment, you need to provide the necessary payment details via t
 **Key Parameters:**
 
 - **`amountParameters`:** Specifies the payment amount in the smallest currency units (e.g., cents for USD, coins for UAH) and the currency code (ISO-4217 format).
-- **`orderId`:** A unique identifier for the order in your system.
+- **`externalId `:** A unique identifier for the order in your system.
 - **`callbackUrl`:** (Optional) A URL to be called once the payment is complete.
 - **`allowTokenization`:** (Optional) Determines whether the card should be tokenized during the payment process. Defaults to `true`.
 - **`applePayConfig`:** (Optional) Configuration for Google Pay. If `null`, Google Pay will be disabled.
@@ -32,12 +32,12 @@ The `PaymentResult` enum represents the outcome of a payment operation.
 
 ### Cases ###
 
-#### `.cancelled(orderId: String?, paymentId: String?)` ####
+#### `.cancelled(externalId: String?, paymentId: String?)` ####
 
 - **Description:** The user canceled the payment before completion.
 - **Parameters:**
-  - `orderId` — The unique ID of the order, if created.
-  - `paymentId` — The unique ID of the payment, if created.
+   - `externalId`: The original identifier passed by your system during the payment request.
+   - `paymentId`: The unique identifier of the processed payment.
 
 ---
 
@@ -49,23 +49,24 @@ The `PaymentResult` enum represents the outcome of a payment operation.
 
 ---
 
-#### `.complete(orderId: String, paymentId: String)` ####
+#### `.complete(externalId: String, paymentId: String, tokenizedCard: TokenizedCard?)` ####
 
 - **Description:** The payment completed successfully.
 - **Parameters:**
-  - `orderId` — The unique ID of the order.
-  - `paymentId` — The unique ID of the payment.
+   - `externalId`: The original identifier passed by your system during the payment request.
+   - `paymentId`: The unique identifier of the processed payment.
+   - `tokenizedCard`: (Optional) If card tokenization was enabled and successful, this field contains the tokenized card details for storing and reusing the card in the future
 
 ---
 
-#### `.pending(orderId: String, paymentId: String?, message: String?, error: PaymentError?)` ####
+#### `.pending(externalId: String, paymentId: String?, message: String?, error: PaymentError?)` ####
 
 - **Description:** The payment is in a pending state (e.g., the bank did not respond within the timeout period). The user should check the order status later.
 - **Parameters:**
-  - `orderId` — The unique ID of the order.
-  - `paymentId` — The payment ID, if available.
+  - `externalId`: The original identifier passed by your system during the payment request.
+  - `paymentId`: The unique identifier of the processed payment.
   - `message` — Optional message from the payment system.
-  - `error` — Optional `PaymentError` with additional context.
+  - `error` — A `PaymentError` object containing details about the failure.
 
 ---
 
@@ -75,17 +76,17 @@ The `PaymentError` struct represents an error that occurred during the payment p
 
 ### Properties ###
 
-| Name               | Type                   | Description |
-|--------------------|------------------------|-------------|
-| `code`             | `ErrorResponseCode`    | Machine-readable error code. |
-| `message`          | `String?`              | Human-readable error message (optional). |
-| `errorDescription` | `String?`              | Technical details of the error (optional). |
-| `param`            | `String?`              | The parameter that caused the error (if applicable). |
-| `paymentId`        | `String?`              | The ID of the associated payment (if available). |
-| `type`             | `ErrorResponseType`    | The category/type of the error (e.g. validation, system). |
-| `errorId`          | `String?`              | A unique identifier for this error instance. |
-| `orderId`          | `String?`              | The ID of the related order (if available). |
-
+| Name               | Type                   | Description                                                                |
+|--------------------|------------------------|----------------------------------------------------------------------------|
+| `code`             | `ErrorResponseCode`    | Machine-readable error code.                                               |
+| `message`          | `String?`              | *(Optional)* Human-readable error message.                                 |
+| `errorDescription` | `String?`              | *(Optional)* Technical details of the error.                               |
+| `param`            | `String?`              | *(Optional)* The parameter that caused the error, if applicable.           |
+| `paymentId`        | `String?`              | *(Optional)* The ID of the associated payment.                             |
+| `type`             | `ErrorResponseType`    | The category/type of the error (e.g., validation, system).                 |
+| `errorId`          | `String?`              | *(Optional)* A unique identifier for this error instance.                  |
+| `externalId `      | `String?`              | *(Optional)* The original identifier passed by your system during the payment request.                                  |
+| `tokenizedCard`    | `TokenizedCard?`       | *(Optional)* Tokenized card details if tokenization was successful.        |
 
 ## SwiftUI Integration
 
@@ -99,6 +100,7 @@ import RozetkaPaySDK
 
 struct CartView: View {
     @State private var showCheckoutSheet = false
+    @State private var isNeedToUseTokenizedCard = false
     
     // Client authentication parameters
     let myClientParameters = ClientAuthParameters(
@@ -143,6 +145,8 @@ struct CartView: View {
         cardholderNameField: .none      // Cardholder name field, not shown
     )
     
+    let mySavedCardToken = MySavedCard.token // Set the token for saved tokenized card
+
     var body: some View {
         Button(action: {
             showCheckoutSheet = true
@@ -150,22 +154,34 @@ struct CartView: View {
             Text("Checkout")
         }
         .sheet(isPresented: $showCheckoutSheet) {
-            RozetkaPaySDK.PayView(
-                parameters: PaymentParameters(
-                    client: myClientParameters,                // Set the client authentication parameters
-                    viewParameters: myViewParameters,          // Set the view parameters
-                    themeConfigurator: myThemeConfigurator,    // Set the theme configuration
-                    amountParameters: myAmountParameters,      // Set the payment amount parameters
-                    orderId: orderId,                          // Set the order ID for the payment
-                    callbackUrl: Config.exampleCallbackUrl,    // Set the callback URL for payment result
-                    isAllowTokenization: true,                 // Allow tokenization
-                    applePayConfig: myTestApplePayConfig      // Set the Apple Pay configuration
+          RozetkaPaySDK.PayView(
+            paymentParameters: PaymentParameters(
+                client: myClientParameters,                // Set the client authentication parameters
+                themeConfigurator: myThemeConfigurator,    // Set the theme configuration
+                paymentType:
+                    isNeedToUseTokenizedCard ?
+                    .singleToken(
+                        SingleTokenPayment(
+                            token: mySavedCardToken // Set the token for saved tokenized card
+                        )
+                    ) :
+                    .regular(
+                        RegularPayment(
+                            viewParameters: myViewParameters,          // Set the view parameters
+                            isAllowTokenization: true,                 // Allow tokenization
+                            applePayConfig: myTestApplePayConfig      // Set the Apple Pay configuration
+                        )
                 ),
-                onResultCallback: { result in
-                    handleResult(result)        // Handle payment result
-                    showCheckoutSheet.toggle()   // Dismiss checkout sheet
-                }
+                amountParameters: myAmountParameters,      // Set the payment amount parameters
+                externalId: orderId,                       // Set the order ID for the payment
+                callbackUrl: Config.exampleCallbackUrl,    // Set the callback URL for payment result
             )
+            ,
+            onResultCallback: { result in
+                  handleResult(result)        // Handle payment result
+                  showCheckoutSheet.toggle()   // Dismiss checkout sheet
+            }
+        )
         }
     }
 
@@ -176,9 +192,12 @@ struct CartView: View {
             print("ℹ️ Payment \(paymentId ?? "Without paymentId") is pending. Order ID: \(orderId)")
             print("Message: \(message ?? "No message"). Error: \(error?.localizedDescription ?? "No error description")")
             
-        case let .complete(orderId, paymentId):
-            print("✅ Payment \(paymentId) was successful. Order ID: \(orderId)")
-
+        case let .complete(orderId, paymentId, tokenizedCard):
+             var text = "✅ Payment \(paymentId) was successful. Order ID: \(orderId)"
+            if let tokenizedCard = tokenizedCard {
+                text += "TokenizedCard: \(tokenizedCard.cardInfo?.maskedNumber ?? tokenizedCard.name ?? tokenizedCard.token)"
+            }
+         print(text)
         case let .failed(error):
             if error.code == .transactionAlreadyPaid {
                 print("⚠️ Payment \(error.paymentId ?? "Without paymentId") already paid. Order ID: \(error.orderId ?? "")")
@@ -215,6 +234,7 @@ import RozetkaPaySDK
 class CartViewController: UIViewController {
 
     private var showCheckoutSheet = false
+    private var isNeedToUseTokenizedCard = false
 
     // Client authentication parameters
     let myClientParameters = ClientAuthParameters(
@@ -259,6 +279,8 @@ class CartViewController: UIViewController {
         cardholderNameField: .none      // Cardholder name field, not shown
     )
 
+    let mySavedCardToken = MySavedCard.token // Set the token for saved tokenized card
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -279,22 +301,35 @@ class CartViewController: UIViewController {
 
     // Function to present the checkout sheet
     func presentCheckoutSheet() {
-        let payView = RozetkaPaySDK.PayView(
-            parameters: PaymentParameters(
+     let payView = RozetkaPaySDK.PayView(
+            paymentParameters: PaymentParameters(
                 client: myClientParameters,                // Set the client authentication parameters
-                viewParameters: myViewParameters,          // Set the view parameters
                 themeConfigurator: myThemeConfigurator,    // Set the theme configuration
+                paymentType:
+                    isNeedToUseTokenizedCard ?
+                    .singleToken(
+                        SingleTokenPayment(
+                            token: mySavedCardToken // Set the token for saved tokenized card
+                        )
+                    ) :
+                    .regular(
+                        RegularPayment(
+                            viewParameters: myViewParameters,          // Set the view parameters
+                            isAllowTokenization: true,                 // Allow tokenization
+                            applePayConfig: myTestApplePayConfig      // Set the Apple Pay configuration
+                        )
+                ),
                 amountParameters: myAmountParameters,      // Set the payment amount parameters
-                orderId: orderId,                          // Set the order ID for the payment
+                externalId: orderId,                       // Set the order ID for the payment
                 callbackUrl: Config.exampleCallbackUrl,    // Set the callback URL for payment result
-                isAllowTokenization: true,                 // Allow tokenization
-                applePayConfig: myTestApplePayConfig      // Set the Apple Pay configuration
-            ),
+            )
+            ,
             onResultCallback: { result in
-                self.handleResult(result)      // Handle payment result
+                  self.handleResult(result)      // Handle payment result
                 self.showCheckoutSheet = false // Dismiss checkout sheet
             }
         )
+       
 
         // Present the PayView as a modal
         let navigationController = UINavigationController(rootViewController: payView)
@@ -308,8 +343,12 @@ class CartViewController: UIViewController {
             print("ℹ️ Payment \(paymentId ?? "Without paymentId") is pending. Order ID: \(orderId)")
             print("Message: \(message ?? "No message"). Error: \(error?.localizedDescription ?? "No error description")")
             
-        case let .complete(orderId, paymentId):
-            print("✅ Payment \(paymentId) was successful. Order ID: \(orderId)")
+        case let .complete(orderId, paymentId, tokenizedCard):
+             var text = "✅ Payment \(paymentId) was successful. Order ID: \(orderId)"
+            if let tokenizedCard = tokenizedCard {
+                text += "TokenizedCard: \(tokenizedCard.cardInfo?.maskedNumber ?? tokenizedCard.name ?? tokenizedCard.token)"
+            }
+         print(text)
 
         case let .failed(error):
             if error.code == .transactionAlreadyPaid {
