@@ -88,7 +88,7 @@ struct TokenizationView: View {
 > 🗒️ Replace "rozetka_pay_widget_key" with your actual widgetKey provided by RozetkaPay.
 
 
-## UIKit Integration
+### UIKit Integration
 
 To integrate the RozetkaPay SDK for tokenization within a UIKit application, you can use the following approach. This example demonstrates how to start the tokenization process and handle its results.
 
