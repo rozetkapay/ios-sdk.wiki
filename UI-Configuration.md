@@ -48,6 +48,7 @@ You can set the color scheme for both light and dark themes to ensure that the S
 | `componentSurface` | Background color for components (inputs, blocks, etc) |
 | `componentDivider` | Color of dividers between components |
 | `onComponent` | Color of text and icons on component backgrounds |
+| `applePayButtonStyle` | Style of the Apple Pay button. Determines the appearance (e.g., black, white, whiteOutline) to match the light theme and ensure visibility on various backgrounds. |
 
 # Sizes and Shapes
 
