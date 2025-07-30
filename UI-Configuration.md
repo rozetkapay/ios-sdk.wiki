@@ -63,7 +63,14 @@ You can adjust the sizes and shapes of various UI components to fit your design 
 | `sheetCornerRadius` | Corner radius for modal sheets |
 | `componentCornerRadius` | Corner radius for general UI components |
 | `buttonCornerRadius` | Corner radius for buttons |
+| `buttonFrameHeight` | Height of standard action buttons |
+| `applePayButtonFrameHeight` | Height of the Apple Pay button |
+| `textFieldFrameHeight` | Height of text fields (excluding title and padding) |
 | `borderWidth` | Width of borders around components |
+| `cardInfoTopPadding` | Top padding above the card info block |
+| `cardFormFooterEmbeddedContentTopPadding` | Top padding above the footer content when embedded |
+| `mainButtonTopPadding` | Top padding above the main action button |
+| `cardInfoLegalViewTopPadding` | Top padding above the legal text block in card info section |
 
 # Applying configuration
 To ensure that your theme settings are applied, you must pass the themeConfigurator each time you start an SDK operation, such as tokenization or payment. 
