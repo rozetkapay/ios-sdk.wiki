@@ -7,17 +7,20 @@ You can use the struct `RozetkaPayThemeConfigurator` to configure UI elements of
 
 ```swift
 public struct RozetkaPayThemeConfigurator {
+    let mode: ThemeMode
     let lightColorScheme: DomainColorScheme
     let darkColorScheme: DomainColorScheme
     let sizes: DomainSizes
     let typography: DomainTypography
     
     public init(
+        mode: ThemeMode = .system,
         lightColorScheme: DomainColorScheme = RozetkaPayDomainThemeDefaults.lightColors(),
         darkColorScheme: DomainColorScheme = RozetkaPayDomainThemeDefaults.darkColors(),
         sizes: DomainSizes = RozetkaPayDomainThemeDefaults.sizes(),
         typography: DomainTypography = RozetkaPayDomainThemeDefaults.typography()
     ) {
+        self.mode = mode
         self.lightColorScheme = lightColorScheme
         self.darkColorScheme = darkColorScheme
         self.sizes = sizes
@@ -103,6 +106,7 @@ import SwiftUI
 import RozetkaPaySDK
 
 let myThemeConfigurator = RozetkaPayThemeConfigurator(
+    mode: .system, // or .light, .dark
     lightColorScheme: RozetkaPayDomainThemeDefaults.lightColors(
       // Customize light colors here
      ),
