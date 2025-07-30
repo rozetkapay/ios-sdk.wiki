@@ -1,10 +1,12 @@
+## TokenizationView
+
 The `TokenizationView`  is used to manage all tokenization processes in the RozetkaPay SDK..
 
 Keys required to perform requests provided by RozetkaPay:
 
 - `widgetKey`
 
-## SwiftUI Integration
+### SwiftUI Integration
 
 To integrate the RozetkaPay SDK for tokenization within a SwiftUI application, you can use the following approach. This example demonstrates how to start the tokenization process and handle its results.
 
