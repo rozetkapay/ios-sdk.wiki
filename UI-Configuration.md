@@ -72,6 +72,27 @@ You can adjust the sizes and shapes of various UI components to fit your design 
 | `mainButtonTopPadding` | Top padding above the main action button |
 | `cardInfoLegalViewTopPadding` | Top padding above the legal text block in card info section |
 
+# Typography
+
+You can customize the font family and text styles for various UI elements to match your app’s branding.
+
+| Parameter | Description |
+| --- | --- |
+| `title` | SwiftUI `Font` used for titles |
+| `subtitle` | SwiftUI `Font` used for subtitles |
+| `body` | SwiftUI `Font` for body text |
+| `labelSmall` | SwiftUI `Font` for small labels |
+| `labelLarge` | SwiftUI `Font` for large labels |
+| `input` | SwiftUI `Font` for input fields |
+| `legalText` | SwiftUI `Font` for legal/disclaimer text |
+| `titleUI` | UIKit `UIFont` for titles |
+| `subtitleUI` | UIKit `UIFont` for subtitles |
+| `bodyUI` | UIKit `UIFont` for body text |
+| `labelSmallUI` | UIKit `UIFont` for small labels |
+| `labelLargeUI` | UIKit `UIFont` for large labels |
+| `inputUI` | UIKit `UIFont` for input fields |
+| `legalTextUI` | UIKit `UIFont` for legal/disclaimer text |
+
 # Applying configuration
 To ensure that your theme settings are applied, you must pass the themeConfigurator each time you start an SDK operation, such as tokenization or payment. 
 
