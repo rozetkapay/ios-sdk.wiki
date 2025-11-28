@@ -21,7 +21,7 @@ When starting a payment, you need to provide the necessary payment details via t
 - **`externalId `:** A unique identifier for the order in your system.
 - **`callbackUrl`:** (Optional) A URL to be called once the payment is complete.
 - **`isAllowTokenization`:** (Optional) Whether card should be tokenized during the payment. If true, a token will be returned in the response. Defaults to `true`.
-- **`applePayConfig`:** (Optional) Configuration for Google Pay. If `null`, Google Pay will be disabled.
+- **`applePayConfig`:** (Optional) Configuration for Apple Pay. If `null`, Apple Pay will be disabled.
 
     > More about ApplePay configuration and how to use it is available here [ApplePay Integration](https://github.com/rozetkapay/ios-sdk/wiki/Examples:-ApplePay-Integration)
     
