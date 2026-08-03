@@ -31,3 +31,13 @@ Welcome to the **RozetkaPay iOS SDK** documentation!
 💳 [Tokenization Flow](https://github.com/rozetkapay/ios-sdk/wiki/Tokenization-Flow)
 
 💸 [Payment Flow](https://github.com/rozetkapay/ios-sdk/wiki/Payments-Flow)
+
+## Form Builder
+
+Embeddable components for building your own checkout screens. You own the layout, the progress indicator and the error presentation; the SDK keeps validation, networking and 3D Secure.
+
+🧱 [Form Builder — overview](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder)
+
+🧩 [Card Tokenization Form](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Tokenization-Form) — `TokenizationFormView`
+
+🍏 [Apple Pay Button](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Apple-Pay-Button) — `ApplePayFormView`
