@@ -2,6 +2,8 @@
 >
 > Part of the 🧱 [Form Builder](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder) section.
 
+> ⚡ **Not using SwiftUI?** The same flow is available as a single function call, with no SDK view at all — see [Apple Pay without SwiftUI](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Apple-Pay-without-SwiftUI) for UIKit and React Native hosts.
+
 ## Quick start
 
 ```swift
@@ -191,7 +193,8 @@ The width is whatever your layout gives the view — wrap it in `.padding(.horiz
 - **While a payment is running** the button is disabled, so a second tap cannot start a parallel payment.
 - **3D Secure** is presented by the SDK as a `fullScreenCover` over your screen. You do not need to route anything: when the issuer page finishes, the SDK polls the payment until it reaches a terminal status and only then calls back.
 - **After a failure the button stays usable.** Nothing is reset or hidden — the user can simply tap again, and each attempt delivers its own result.
-- **Dismissing the Apple Pay sheet** without authorizing (swipe down, Cancel) returns the user to your screen and emits `.stopLoading` only. No terminal result is delivered, because nothing was attempted — the user is simply back where they were.
+- **When Apple Pay itself rejects the payment** it keeps its own failure state on screen until the user closes it. `.error` and the terminal result arrive only afterwards, so your alert never appears underneath the sheet.
+- **Dismissing the Apple Pay sheet** without authorizing (swipe down, Cancel) returns the user to your screen and emits `.stopLoading` only. No terminal result is delivered, because nothing was attempted — the user is simply back where they were, with the button still on screen. (The [imperative API](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Apple-Pay-without-SwiftUI) behaves differently here: having no button to return to, it delivers `.cancelled`.)
 
 ## Results
 
@@ -292,6 +295,7 @@ See [Examples: ApplePay Integration](https://github.com/rozetkapay/ios-sdk/wiki/
 
 ## See also
 
+- ⚡ [Form Builder: Apple Pay without SwiftUI](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Apple-Pay-without-SwiftUI) — the same flow for UIKit and React Native
 - 🧩 [Form Builder: Card Tokenization Form](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Tokenization-Form)
 - 💸 [Payments Flow](https://github.com/rozetkapay/ios-sdk/wiki/Payments-Flow) — the full-screen `PayView`
 - 🧾 [Examples: Batch Payments Flow](https://github.com/rozetkapay/ios-sdk/wiki/Examples:-Batch-Payments-Flow)
