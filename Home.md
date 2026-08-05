@@ -41,3 +41,5 @@ Embeddable components for building your own checkout screens. You own the layout
 🧩 [Card Tokenization Form](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Tokenization-Form) — `TokenizationFormView`
 
 🍏 [Apple Pay Button](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Apple-Pay-Button) — `ApplePayFormView`
+
+⚡ [Apple Pay without SwiftUI](https://github.com/rozetkapay/ios-sdk/wiki/Form-Builder:-Apple-Pay-without-SwiftUI) — `RozetkaPaySdk.payByApplePay` for UIKit and React Native
