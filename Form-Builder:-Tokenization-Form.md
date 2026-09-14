@@ -222,7 +222,7 @@ public enum TokenizationError: Error, Decodable {
 }
 ```
 
-`error.localizedDescription` resolves the best available text for you (`errorDescription` first, then `message`, then a generic fallback).
+`error.localizedDescription` is the message to show the buyer: the server's `message` when there is one, otherwise a generic localized fallback. It never carries technical details — read `errorDescription`, or the ready-made `error.debugDescription`, for your logs.
 
 ### `TokenizationFormUIState`
 
