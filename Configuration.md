@@ -18,7 +18,9 @@ struct My_UIApp: App {
             appContext: UIApplication.shared,
             mode: .development, // Use .production in a live environment
             enableLogging: false,
-            validationRules: RozetkaPaySdkValidationRules()
+            validationRules: RozetkaPaySdkValidationRules(),
+            decimalSeparator: ".",
+            apiLanguage: .system
         )
     }
     
@@ -45,7 +47,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             appContext: application,
             mode: .development, // Use .production in a live environment
             enableLogging: false,
-            validationRules: RozetkaPaySdkValidationRules()
+            validationRules: RozetkaPaySdkValidationRules(),
+            decimalSeparator: ".",
+            apiLanguage: .system
         )
         
         return true
@@ -91,5 +95,21 @@ Rule to validate the card expiration date.
 - **Custom Validation Rules:**
     
     You can create your own validation rules by implementing the `CardExpirationDateValidationRule` interface to suit your specific requirements.
+
+## decimalSeparator
+
+The `decimalSeparator: String` parameter sets the character used to separate the fractional part when the SDK formats amounts, for example on the payment button. The default value is `"."`.
+
+## apiLanguage
+
+The `apiLanguage: RozetkaPayLanguage` parameter selects the language of the payment status descriptions returned by the API. These descriptions are what the buyer sees when a payment fails, so this setting controls the language of the error text on your thank-you page. The default value is `.system`.
+
+- `.system`: follows the language of the device or app. Resolves to English for an English device language, and to Ukrainian for any other.
+- `.ukrainian`: always Ukrainian, regardless of the device language.
+- `.english`: always English, regardless of the device language.
+
+The resolved description is delivered in `PaymentError.message` and is also what `PaymentError.localizedDescription` returns. If the API does not provide a description in the selected language, the SDK falls back to the language-agnostic one it sent.
+
+> This parameter affects only the text coming from the API. The SDK's own interface strings follow the device language — see [UI Configuration](https://github.com/rozetkapay/ios-sdk/wiki/UI-Configuration) for overriding them.
 
 🔙 [Home page](https://github.com/rozetkapay/ios-sdk/wiki/Home)
