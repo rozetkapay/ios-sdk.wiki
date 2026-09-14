@@ -79,14 +79,15 @@ The `PaymentError` struct represents an error that occurred during the payment p
 | Name               | Type                   | Description                                                                |
 |--------------------|------------------------|----------------------------------------------------------------------------|
 | `code`             | `ErrorResponseCode`    | Machine-readable error code.                                               |
-| `message`          | `String?`              | *(Optional)* Human-readable error message.                                 |
+| `message`          | `String?`              | *(Optional)* Human-readable error message, in the language set by [`apiLanguage`](https://github.com/rozetkapay/ios-sdk/wiki/Configuration). |
 | `errorDescription` | `String?`              | *(Optional)* Technical details of the error.                               |
 | `param`            | `String?`              | *(Optional)* The parameter that caused the error, if applicable.           |
 | `paymentId`        | `String?`              | *(Optional)* The ID of the associated payment.                             |
 | `type`             | `ErrorResponseType`    | The category/type of the error (e.g., validation, system).                 |
 | `errorId`          | `String?`              | *(Optional)* A unique identifier for this error instance.                  |
 | `externalId `      | `String?`              | *(Optional)* The original identifier passed by your system during the payment request.                                  |
-| `tokenizedCard`    | `TokenizedCard?`       | *(Optional)* Tokenized card details if tokenization was successful.        |
+
+`PaymentError` also exposes two ready-made texts. `localizedDescription` is the message to show the buyer — it carries no identifiers or codes. `debugDescription` is the diagnostic form for your logs, adding `code`, `type`, `param`, `externalId`, `paymentId` and `errorId`.
 
 ## SwiftUI Integration
 
